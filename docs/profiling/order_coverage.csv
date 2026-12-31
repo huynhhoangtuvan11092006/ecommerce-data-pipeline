@@ -1,0 +1,9 @@
+order_status,orders,without_items,without_payments,without_reviews,item_value_without_payment_brl
+approved,2,0,0,0,0.00
+canceled,625,164,0,20,0.00
+created,5,5,0,2,0.00
+delivered,96478,0,1,646,134.97
+invoiced,314,2,0,5,0.00
+processing,301,0,0,6,0.00
+shipped,1107,1,0,75,0.00
+unavailable,609,603,0,14,0.00

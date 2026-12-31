@@ -1,0 +1,31 @@
+# Local configuration and environments
+.env
+.env.*
+!.env.example
+.venv/
+.venv-dbt/
+/AGENTS.md
+
+# Python
+__pycache__/
+.pytest_cache/
+*.py[cod]
+
+# Source data and local samples
+/data/raw/
+/data/batches/
+/docs/profiling/data_types_analysis.csv
+*.zip
+
+# Airflow and dbt
+logs/
+dbt_packages/
+target/
+profiles.yml
+/airflow/airflow.db
+
+.user.yml
+
+# Power BI
+**/.pbi/
+*.pbix

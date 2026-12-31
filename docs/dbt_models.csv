@@ -1,0 +1,30 @@
+layer,name,materialization,upstream,daily_materialization
+staging,stg_customers,view,raw.customers,view
+staging,stg_geolocation,view,raw.geolocation,view
+staging,stg_orders,view,raw.orders,view
+staging,stg_order_items,view,raw.order_items,view
+staging,stg_order_payments,view,raw.order_payments,view
+staging,stg_order_reviews,view,raw.order_reviews,view
+staging,stg_products,view,raw.products,view
+staging,stg_sellers,view,raw.sellers,view
+staging,stg_category_translation,view,raw.category_translation,view
+intermediate,int_order_items_aggregated,view,stg_order_items,view
+intermediate,int_payments_aggregated,view,stg_order_payments,view
+intermediate,int_reviews_aggregated,view,stg_order_reviews,view
+intermediate,int_geolocation_aggregated,view,stg_geolocation,view
+intermediate,int_customer_identity,view,stg_customers int_geolocation_aggregated,view
+intermediate,int_products_enriched,view,stg_products stg_category_translation,view
+intermediate,int_orders_enriched,view,stg_orders int_customer_identity int_order_items_aggregated int_payments_aggregated int_reviews_aggregated,view
+marts,dim_customers,table,int_customer_identity,table
+marts,dim_products,table,int_products_enriched,table
+marts,dim_sellers,table,stg_sellers,table
+marts,dim_date,table,stg_orders,table
+marts,fct_orders,table,int_orders_enriched dim_customers dim_date,incremental
+marts,fct_order_items,incremental,stg_order_items int_orders_enriched dim_customers dim_date dim_products dim_sellers,incremental
+marts,fct_payments,table,stg_order_payments int_orders_enriched dim_customers dim_date,incremental
+reporting,revenue_trends,view,dim_date fct_orders,view
+reporting,customer_analytics,view,fct_orders dim_customers,view
+reporting,customer_segments,view,customer_analytics,view
+reporting,top_products,view,fct_order_items dim_date dim_products,view
+reporting,seller_performance,view,fct_order_items dim_date dim_sellers,view
+reporting,logistics_performance,view,fct_orders,view

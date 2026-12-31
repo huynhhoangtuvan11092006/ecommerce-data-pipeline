@@ -1,0 +1,24 @@
+name: ecommerce
+version: '1.0.0'
+config-version: 2
+profile: ecommerce
+model-paths: ["models"]
+macro-paths: ["macros"]
+
+models:
+  ecommerce:
+    staging:
+      +materialized: view
+    intermediate:
+      +schema: intermediate
+      +materialized: view
+    marts:
+      +schema: marts
+      +materialized: table
+    reporting:
+      +schema: reporting
+      +materialized: view
+
+data_tests:
+  ecommerce:
+    +schema: staging

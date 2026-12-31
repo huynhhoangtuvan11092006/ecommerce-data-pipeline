@@ -1,0 +1,8 @@
+rule,checked,excluded,flagged
+approval_before_purchase,99281,160,0
+carrier_before_purchase,97658,1783,166
+delivery_before_purchase,96476,2965,0
+carrier_before_approval,97644,1797,1359
+delivery_before_approval,96462,2979,61
+delivery_before_carrier,96475,2966,23
+any_sequence_violation,99295,146,1382

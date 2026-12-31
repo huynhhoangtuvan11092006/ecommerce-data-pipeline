@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="580" viewBox="0 0 960 580" font-family="Segoe UI, Arial, sans-serif" fill="#17324b">
+<title>Olist | Three facts with shared dimensions</title>
+<rect width="960" height="580" rx="18" fill="#f3f7fc"/>
+<text x="32" y="42" font-size="24" font-weight="bold">Olist  /  Three facts at different grains</text>
+<text x="32" y="74" font-size="17">One dimension row can describe many fact rows. Each arrow follows a dimension key.</text>
+<defs><marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#45627f"/></marker></defs>
+<path d="M240 182L140 270" stroke="#45627f" stroke-width="2.6" marker-end="url(#tip)"/>
+<path d="M325 182L425 270" stroke="#45627f" stroke-width="2.6" marker-end="url(#tip)"/>
+<path d="M410 182L735 270" stroke="#45627f" stroke-width="2.6" marker-end="url(#tip)"/>
+<path d="M550 182L220 270" stroke="#45627f" stroke-width="2.6" marker-end="url(#tip)"/>
+<path d="M635 182L535 270" stroke="#45627f" stroke-width="2.6" marker-end="url(#tip)"/>
+<path d="M720 182L820 270" stroke="#45627f" stroke-width="2.6" marker-end="url(#tip)"/>
+<path d="M305 458L425 368" stroke="#45627f" stroke-width="2.6" marker-end="url(#tip)"/>
+<path d="M655 458L535 368" stroke="#45627f" stroke-width="2.6" marker-end="url(#tip)"/>
+<g transform="translate(180 96)"><rect width="270" height="86" rx="12" fill="#d1f2e9"/><g fill="#0d514b" text-anchor="middle"><text x="135" y="36" font-weight="bold" font-size="21">dim_customers</text><text x="135" y="65" font-size="18">One buyer</text></g></g>
+<g transform="translate(510 96)"><rect width="270" height="86" rx="12" fill="#d1f2e9"/><g fill="#0d514b" text-anchor="middle"><text x="135" y="36" font-weight="bold" font-size="21">dim_date</text><text x="135" y="65" font-size="18">One calendar day</text></g></g>
+<g transform="translate(30 270)"><rect width="270" height="98" rx="12" fill="#194e85"/><g fill="white" text-anchor="middle"><text x="135" y="36" font-weight="bold" font-size="21">fct_orders</text><text x="135" y="65" font-size="18">One order</text></g></g>
+<g transform="translate(345 270)"><rect width="270" height="98" rx="12" fill="#194e85"/><g fill="white" text-anchor="middle"><text x="135" y="36" font-weight="bold" font-size="21">fct_order_items</text><text x="135" y="65" font-size="18">One item line</text></g></g>
+<g transform="translate(660 270)"><rect width="270" height="98" rx="12" fill="#194e85"/><g fill="white" text-anchor="middle"><text x="135" y="36" font-weight="bold" font-size="21">fct_payments</text><text x="135" y="65" font-size="18">One payment sequence</text></g></g>
+<g transform="translate(170 458)"><rect width="270" height="86" rx="12" fill="#d1f2e9"/><g fill="#0d514b" text-anchor="middle"><text x="135" y="36" font-weight="bold" font-size="21">dim_products</text><text x="135" y="65" font-size="18">One product</text></g></g>
+<g transform="translate(520 458)"><rect width="270" height="86" rx="12" fill="#d1f2e9"/><g fill="#0d514b" text-anchor="middle"><text x="135" y="36" font-weight="bold" font-size="21">dim_sellers</text><text x="135" y="65" font-size="18">One current seller</text></g></g>
+</svg>

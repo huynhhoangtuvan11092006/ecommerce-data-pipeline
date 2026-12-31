@@ -1,0 +1,23 @@
+version: 2
+
+sources:
+  - name: raw
+    schema: "{{ 'daily_raw' if var('replay_date', '') else 'raw' }}"
+    tables:
+      - name: customers
+      - name: orders
+        columns:
+          - name: order_status
+            data_tests:
+              - not_null
+              - accepted_values:
+                  arguments:
+                    values: [created, approved, invoiced, processing, shipped, delivered, canceled, unavailable]
+      - name: order_items
+      - name: order_payments
+      - name: order_reviews
+      - name: products
+      - name: sellers
+      - name: geolocation
+      - name: category_translation
+

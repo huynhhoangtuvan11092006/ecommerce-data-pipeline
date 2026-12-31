@@ -1,0 +1,8 @@
+parent_table,child_table,key,total_parents,zero_children,one_child,multiple_children,max_children
+customers,orders,customer_id,99441,0,99441,0,1
+orders,order_items,order_id,99441,775,88863,9803,21
+products,order_items,product_id,32951,0,18117,14834,527
+sellers,order_items,seller_id,3095,0,509,2586,2033
+orders,order_payments,order_id,99441,1,96479,2961,29
+orders,order_reviews,order_id,99441,768,98126,547,3
+category_translation,products,product_category_name,71,0,1,70,3029

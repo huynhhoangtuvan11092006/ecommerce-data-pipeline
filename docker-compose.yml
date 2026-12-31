@@ -1,0 +1,113 @@
+name: ecommerce-data-pipeline
+
+x-airflow: &airflow
+  profiles: [airflow]
+  image: ecommerce-data-pipeline-airflow:3.4.1
+  build: .
+  environment: &airflow-env
+    AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://${AIRFLOW_META_USER:-}:${AIRFLOW_META_PASSWORD:-}@postgres:5432/${AIRFLOW_META_DATABASE:-}
+    AIRFLOW__CORE__EXECUTOR: ${AIRFLOW__CORE__EXECUTOR:-LocalExecutor}
+    AIRFLOW__CORE__LOAD_EXAMPLES: "${AIRFLOW__CORE__LOAD_EXAMPLES:-false}"
+    AIRFLOW__CORE__FERNET_KEY: ${AIRFLOW__CORE__FERNET_KEY:-}
+    AIRFLOW__API__SECRET_KEY: ${AIRFLOW__API__SECRET_KEY:-}
+    AIRFLOW__API_AUTH__JWT_SECRET: ${AIRFLOW__API_AUTH__JWT_SECRET:-}
+    AIRFLOW__CORE__EXECUTION_API_SERVER_URL: http://airflow-api-server:8080/execution/
+    AIRFLOW__CORE__PARALLELISM: "2"
+    AIRFLOW__CORE__MAX_ACTIVE_RUNS_PER_DAG: "1"
+  depends_on: &ready
+    postgres:
+      condition: service_healthy
+    airflow-init:
+      condition: service_completed_successfully
+
+
+services:
+  postgres:
+    image: postgres:17-alpine@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325
+    environment:
+      POSTGRES_DB: ${DW_DATABASE:?Set DW_DATABASE in .env}
+      POSTGRES_USER: ${PG_SETUP_USER:?Set PG_SETUP_USER in .env}
+      POSTGRES_PASSWORD: ${PG_SETUP_PASSWORD:?Set PG_SETUP_PASSWORD in .env}
+    ports:
+      - "127.0.0.1:${DW_PORT:?Set DW_PORT in .env}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+      start_period: 10s
+
+  airflow-init:
+    <<: *airflow
+    depends_on:
+      postgres:
+        condition: service_healthy
+    command:
+      - bash
+      - -ec
+      - |
+        : "$${AIRFLOW__CORE__FERNET_KEY:?Run scripts.init_airflow_env}"
+        : "$${AIRFLOW__API__SECRET_KEY:?Run scripts.init_airflow_env}"
+        : "$${AIRFLOW__API_AUTH__JWT_SECRET:?Run scripts.init_airflow_env}"
+        exec airflow db migrate
+
+  airflow-api-server:
+    <<: *airflow
+    command: api-server
+    ports:
+      - "127.0.0.1:${AIRFLOW_UI_PORT:-8080}:8080"
+    volumes:
+      - airflow_logs:/opt/airflow/logs
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8080/api/v2/monitor/health"]
+      interval: 15s
+      timeout: 10s
+      retries: 10
+      start_period: 30s
+
+  airflow-dag-processor:
+    <<: *airflow
+    command: dag-processor
+    volumes:
+      - ./dags:/opt/airflow/dags:ro
+      - airflow_logs:/opt/airflow/logs
+
+  airflow-scheduler:
+    <<: *airflow
+    command: scheduler
+    depends_on:
+      <<: *ready
+      airflow-api-server:
+        condition: service_healthy
+    environment:
+      <<: *airflow-env
+      DW_HOST: postgres
+      DW_PORT: "5432"
+      DW_DATABASE: ${DW_DATABASE}
+      DW_LOADER_PASSWORD: ${DW_LOADER_PASSWORD:-}
+      DW_TRANSFORMER_PASSWORD: ${DW_TRANSFORMER_PASSWORD:-}
+      DW_READER_PASSWORD: ${DW_READER_PASSWORD:-}
+      TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:-}
+      TELEGRAM_CHAT_ID: ${TELEGRAM_CHAT_ID:-}
+    volumes:
+      - ./dags:/opt/airflow/dags:ro
+      - airflow_logs:/opt/airflow/logs
+      - type: bind
+        source: ./data/batches
+        target: /opt/airflow/ecommerce/data/batches
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ./data/raw
+        target: /opt/airflow/ecommerce/data/raw
+        read_only: true
+        bind:
+          create_host_path: false
+
+volumes:
+  pgdata:
+  airflow_logs:
+

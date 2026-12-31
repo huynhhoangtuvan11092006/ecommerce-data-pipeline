@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1260 804" width="1260" height="804" font-family="Segoe UI,Arial,sans-serif" font-size="18" fill="#193149">
+<title>Olist source relationships</title>
+<rect width="1260" height="804" rx="16" fill="#f1f5fa"/>
+<text x="30" y="43" font-size="26" font-weight="bold">Olist  /  Source ERD</text>
+<text x="380" y="41">1  exactly one      0..1  optional      *  zero or more      dashed  postal lookup</text>
+<g transform="translate(460 320)">
+<rect width="340" height="146" rx="9" fill="white" stroke="#c1cfdd"/>
+<rect width="340" height="44" rx="8" fill="#1d59b3"/>
+<text x="14" y="29" fill="white" font-size="21" font-weight="bold">orders</text>
+<text x="14" y="72">order_id</text><text x="327" y="72" text-anchor="end" font-size="15" fill="#1457a0">PK</text>
+<text x="14" y="102">customer_id</text><text x="327" y="102" text-anchor="end" font-size="15" fill="#1457a0">FK</text>
+<text x="14" y="132">order_status</text><text x="327" y="132" text-anchor="end" font-size="15" fill="#1457a0"></text>
+</g>
+<g transform="translate(460 80)">
+<rect width="340" height="146" rx="9" fill="white" stroke="#c1cfdd"/>
+<rect width="340" height="44" rx="8" fill="#304861"/>
+<text x="14" y="29" fill="white" font-size="21" font-weight="bold">customers</text>
+<text x="14" y="72">customer_id</text><text x="327" y="72" text-anchor="end" font-size="15" fill="#1457a0">PK</text>
+<text x="14" y="102">customer_unique_id</text><text x="327" y="102" text-anchor="end" font-size="15" fill="#1457a0"></text>
+<text x="14" y="132">customer_zip_code_prefix</text><text x="327" y="132" text-anchor="end" font-size="15" fill="#1457a0"></text>
+</g>
+<g transform="translate(30 560)">
+<rect width="340" height="206" rx="9" fill="white" stroke="#c1cfdd"/>
+<rect width="340" height="44" rx="8" fill="#106969"/>
+<text x="14" y="29" fill="white" font-size="21" font-weight="bold">order_items</text>
+<text x="14" y="72">order_id</text><text x="327" y="72" text-anchor="end" font-size="15" fill="#1457a0">PK, FK</text>
+<text x="14" y="102">order_item_id</text><text x="327" y="102" text-anchor="end" font-size="15" fill="#1457a0">PK</text>
+<text x="14" y="132">product_id</text><text x="327" y="132" text-anchor="end" font-size="15" fill="#1457a0">FK</text>
+<text x="14" y="162">seller_id</text><text x="327" y="162" text-anchor="end" font-size="15" fill="#1457a0">FK</text>
+<text x="14" y="192">price</text><text x="327" y="192" text-anchor="end" font-size="15" fill="#1457a0"></text>
+</g>
+<g transform="translate(890 80)">
+<rect width="340" height="146" rx="9" fill="white" stroke="#c1cfdd"/>
+<rect width="340" height="44" rx="8" fill="#106969"/>
+<text x="14" y="29" fill="white" font-size="21" font-weight="bold">order_payments</text>
+<text x="14" y="72">order_id</text><text x="327" y="72" text-anchor="end" font-size="15" fill="#1457a0">PK, FK</text>
+<text x="14" y="102">payment_sequential</text><text x="327" y="102" text-anchor="end" font-size="15" fill="#1457a0">PK</text>
+<text x="14" y="132">payment_value</text><text x="327" y="132" text-anchor="end" font-size="15" fill="#1457a0"></text>
+</g>
+<g transform="translate(890 320)">
+<rect width="340" height="146" rx="9" fill="white" stroke="#c1cfdd"/>
+<rect width="340" height="44" rx="8" fill="#106969"/>
+<text x="14" y="29" fill="white" font-size="21" font-weight="bold">order_reviews</text>
+<text x="14" y="72">review_id</text><text x="327" y="72" text-anchor="end" font-size="15" fill="#1457a0">PK</text>
+<text x="14" y="102">order_id</text><text x="327" y="102" text-anchor="end" font-size="15" fill="#1457a0">PK, FK</text>
+<text x="14" y="132">review_score</text><text x="327" y="132" text-anchor="end" font-size="15" fill="#1457a0"></text>
+</g>
+<g transform="translate(460 560)">
+<rect width="340" height="116" rx="9" fill="white" stroke="#c1cfdd"/>
+<rect width="340" height="44" rx="8" fill="#304861"/>
+<text x="14" y="29" fill="white" font-size="21" font-weight="bold">products</text>
+<text x="14" y="72">product_id</text><text x="327" y="72" text-anchor="end" font-size="15" fill="#1457a0">PK</text>
+<text x="14" y="102">product_category_name</text><text x="327" y="102" text-anchor="end" font-size="15" fill="#1457a0"></text>
+</g>
+<g transform="translate(30 320)">
+<rect width="340" height="116" rx="9" fill="white" stroke="#c1cfdd"/>
+<rect width="340" height="44" rx="8" fill="#304861"/>
+<text x="14" y="29" fill="white" font-size="21" font-weight="bold">sellers</text>
+<text x="14" y="72">seller_id</text><text x="327" y="72" text-anchor="end" font-size="15" fill="#1457a0">PK</text>
+<text x="14" y="102">seller_zip_code_prefix</text><text x="327" y="102" text-anchor="end" font-size="15" fill="#1457a0"></text>
+</g>
+<g transform="translate(890 560)">
+<rect width="340" height="116" rx="9" fill="white" stroke="#c1cfdd"/>
+<rect width="340" height="44" rx="8" fill="#304861"/>
+<text x="14" y="29" fill="white" font-size="21" font-weight="bold">category_translation</text>
+<text x="14" y="72">product_category_name</text><text x="327" y="72" text-anchor="end" font-size="15" fill="#1457a0">PK</text>
+<text x="14" y="102">product_category_name_english</text><text x="327" y="102" text-anchor="end" font-size="15" fill="#1457a0"></text>
+</g>
+<g transform="translate(30 80)">
+<rect width="340" height="146" rx="9" fill="white" stroke="#c1cfdd"/>
+<rect width="340" height="44" rx="8" fill="#304861"/>
+<text x="14" y="29" fill="white" font-size="21" font-weight="bold">geolocation</text>
+<text x="14" y="72">geolocation_zip_code_prefix</text><text x="327" y="72" text-anchor="end" font-size="15" fill="#1457a0"></text>
+<text x="14" y="102">geolocation_lat</text><text x="327" y="102" text-anchor="end" font-size="15" fill="#1457a0"></text>
+<text x="14" y="132">geolocation_lng</text><text x="327" y="132" text-anchor="end" font-size="15" fill="#1457a0"></text>
+</g>
+<path d="M370 157H460" stroke="#526c86" stroke-width="2.5" fill="none" stroke-dasharray="6 5"/><text x="382" y="151" font-weight="bold">*</text><text x="440" y="151" font-weight="bold">*</text>
+<path d="M200 226V320" stroke="#526c86" stroke-width="2.5" fill="none" stroke-dasharray="6 5"/><text x="216" y="248" font-weight="bold">*</text><text x="216" y="313" font-weight="bold">*</text>
+<path d="M630 226V320" stroke="#526c86" stroke-width="2.5" fill="none"/><text x="646" y="249" font-weight="bold">1</text><text x="646" y="311" font-weight="bold">1</text>
+<path d="M800 350H842V155H890" stroke="#526c86" stroke-width="2.5" fill="none"/><text x="813" y="342" font-weight="bold">1</text><text x="871" y="149" font-weight="bold">*</text>
+<path d="M800 407H890" stroke="#526c86" stroke-width="2.5" fill="none"/><text x="814" y="399" font-weight="bold">1</text><text x="870" y="399" font-weight="bold">*</text>
+<path d="M200 436V560" stroke="#526c86" stroke-width="2.5" fill="none"/><text x="216" y="459" font-weight="bold">1</text><text x="216" y="553" font-weight="bold">*</text>
+<path d="M540 466V506H312V560" stroke="#526c86" stroke-width="2.5" fill="none"/><text x="556" y="488" font-weight="bold">1</text><text x="328" y="553" font-weight="bold">*</text>
+<path d="M370 634H460" stroke="#526c86" stroke-width="2.5" fill="none"/><text x="382" y="627" font-weight="bold">*</text><text x="440" y="627" font-weight="bold">1</text>
+<path d="M800 634H890" stroke="#526c86" stroke-width="2.5" fill="none"/><text x="811" y="627" font-weight="bold">*</text><text x="849" y="627" font-weight="bold">0..1</text>
+</svg>

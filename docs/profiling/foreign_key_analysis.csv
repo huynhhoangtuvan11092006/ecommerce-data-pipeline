@@ -1,0 +1,8 @@
+child_table,foreign_key,parent_table,total_rows,null_count,orphan_count,distinct_orphan_keys,all_non_null_keys_matched
+orders,customer_id,customers,99441,0,0,0,True
+order_items,order_id,orders,112650,0,0,0,True
+order_items,product_id,products,112650,0,0,0,True
+order_items,seller_id,sellers,112650,0,0,0,True
+order_payments,order_id,orders,103886,0,0,0,True
+order_reviews,order_id,orders,99224,0,0,0,True
+products,product_category_name,category_translation,32951,610,13,2,False

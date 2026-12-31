@@ -1,0 +1,4 @@
+method,rows,revenue,payment,revenue_difference,revenue_error_pct,payment_difference,payment_error_pct
+Reference,96478,13221498.11,15422461.77,0.00,0.00,0.00,0.00
+Direct Join,115038,13813963.68,19776160.44,592465.57,4.48,4353698.67,28.23
+Pre-aggregation,96478,13221498.11,15422461.77,0.00,0.00,0.00,0.00

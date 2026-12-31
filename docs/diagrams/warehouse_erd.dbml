@@ -1,0 +1,93 @@
+// Logical warehouse keys. dbt creates tables without physical PK/FK constraints.
+
+Table marts.dim_customers [headercolor: #12796F] {
+  customer_key text [pk]
+  customer_unique_id text [unique, not null]
+}
+
+Table marts.dim_products [headercolor: #12796F] {
+  product_key text [pk]
+  product_id text [unique, not null]
+  product_category_name text
+  category_label text [not null]
+  product_weight_g integer
+}
+
+Table marts.dim_sellers [headercolor: #12796F] {
+  seller_key text [pk]
+  seller_id text [unique, not null]
+  seller_city text
+  seller_state text
+  seller_zip_code_prefix text
+}
+
+Table marts.dim_date [headercolor: #12796F] {
+  date_key integer [pk]
+  calendar_date date [unique, not null]
+  calendar_year integer [not null]
+  calendar_quarter smallint [not null]
+  calendar_month smallint [not null]
+}
+
+Table marts.fct_orders [headercolor: #234A76] {
+  order_id text [pk]
+  customer_key text [not null]
+  purchase_date_key integer [not null]
+  order_status text [not null]
+  customer_state text
+  customer_city text
+  purchased_at timestamp [not null]
+  approved_at timestamp
+  handed_to_carrier_at timestamp
+  delivered_at timestamp
+  estimated_delivery_at timestamp
+  item_count integer [not null]
+  payment_count integer [not null]
+  review_count integer [not null]
+  item_total numeric(18,2)
+  freight_total numeric(18,2)
+  payment_total numeric(18,2)
+  avg_review_score numeric
+  delivery_days numeric
+  is_on_time boolean
+}
+
+Table marts.fct_order_items [headercolor: #234A76] {
+  order_id text [not null]
+  order_item_id integer [not null]
+  customer_key text [not null]
+  purchase_date_key integer [not null]
+  product_key text [not null]
+  seller_key text [not null]
+  order_status text [not null]
+  price numeric(12,2) [not null]
+  freight_value numeric(12,2) [not null]
+
+  indexes {
+    (order_id, order_item_id) [pk]
+  }
+}
+
+Table marts.fct_payments [headercolor: #234A76] {
+  order_id text [not null]
+  payment_sequential integer [not null]
+  customer_key text [not null]
+  purchase_date_key integer [not null]
+  order_status text [not null]
+  payment_type text [not null]
+  payment_installments integer [not null]
+  payment_value numeric(12,2) [not null]
+
+  indexes {
+    (order_id, payment_sequential) [pk]
+  }
+}
+
+Ref: marts.fct_orders.customer_key > marts.dim_customers.customer_key
+Ref: marts.fct_orders.purchase_date_key > marts.dim_date.date_key
+Ref: marts.fct_order_items.customer_key > marts.dim_customers.customer_key
+Ref: marts.fct_order_items.purchase_date_key > marts.dim_date.date_key
+Ref: marts.fct_order_items.product_key > marts.dim_products.product_key
+Ref: marts.fct_order_items.seller_key > marts.dim_sellers.seller_key
+Ref: marts.fct_payments.customer_key > marts.dim_customers.customer_key
+Ref: marts.fct_payments.purchase_date_key > marts.dim_date.date_key

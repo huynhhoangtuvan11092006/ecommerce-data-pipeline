@@ -1,0 +1,31 @@
+name: Warehouse CI
+on: [push, pull_request]
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: python -m pip install -r requirements.txt
+      - run: python -m unittest discover -s tests/unit
+      - run: python scripts/init_local_env.py
+      - run: docker compose --profile airflow config --quiet
+      - run: docker compose --profile airflow build airflow-scheduler
+      - name: Parse dbt in the built image
+        run: |
+          docker run --rm --network none -i --entrypoint python \
+            ecommerce-data-pipeline-airflow:3.4.1 - < tests/integration/airflow_image_smoke.py
+      - name: Parse daily DAG and replay models offline
+        run: |
+          docker run --rm --network none -w /opt/airflow/ecommerce -v "$PWD/dags:/opt/airflow/dags:ro" \
+            -e DW_HOST=localhost -e DW_PORT=5432 -e DW_DATABASE=ecommerce_dw \
+            -e DW_TRANSFORMER_PASSWORD=offline-fixture --entrypoint bash ecommerce-data-pipeline-airflow:3.4.1 -ec '
+              python /opt/airflow/dags/olist_daily.py
+              .venv/bin/python -m scripts.run_dbt parse --vars "{replay_date: simulation}"
+            '
